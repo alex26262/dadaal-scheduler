@@ -1,19 +1,33 @@
-:root { --navy: #101c3a; --orange: #ff7a1a; --text: #1d2433; --muted: #5b6478; --bg: #f5f7fa; }
+/* Brand guide v1.0: Ardezie Studio #182230, Albastru LED #2563EB, Portocaliu Emisie #F97316, Sticla Mata #F8FAFC, Gri Neutru #64748B.
+   Fonts: Plus Jakarta Sans (titles), Inter (text), self-hosted (SIL OFL, licences in assets/fonts). */
+@font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --slate: #182230; --led: #2563eb; --emission: #f97316; --glass: #f8fafc; --neutral: #64748b; --line: #e2e8f0; }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
-header { background: var(--navy); color: #fff; padding: 20px 24px; }
+body { margin: 0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--slate); background: var(--glass); line-height: 1.65; }
+header { background: var(--slate); color: #fff; padding: 18px 24px; border-bottom: 3px solid var(--emission); }
 header .wrap { display: flex; align-items: center; gap: 14px; }
-header img { width: 44px; height: 44px; border-radius: 10px; }
-header a { color: #fff; text-decoration: none; font-weight: 700; font-size: 20px; }
-nav { margin-left: auto; display: flex; gap: 18px; }
-nav a { font-weight: 500; font-size: 15px; opacity: .9; }
+header .logo { display: block; line-height: 0; }
+header .logo img { height: 40px; width: auto; }
+nav { margin-left: auto; display: flex; gap: 20px; }
+nav a { color: #cbd5e1; text-decoration: none; font-weight: 500; font-size: 15px; }
+nav a:hover { color: #fff; }
 .wrap { max-width: 860px; margin: 0 auto; }
 main { padding: 32px 24px 56px; }
-main .wrap { background: #fff; border-radius: 14px; padding: 32px 36px; }
-h1 { margin-top: 0; color: var(--navy); }
-h2 { color: var(--navy); margin-top: 32px; font-size: 20px; }
-a { color: #c8590d; }
-.note { background: #fff4ea; border-left: 4px solid var(--orange); padding: 12px 16px; border-radius: 6px; }
-.meta { color: var(--muted); font-size: 14px; }
-footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 24px 40px; }
+main .wrap { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 32px 36px; }
+h1, h2, h3 { font-family: "Plus Jakarta Sans", "Inter", sans-serif; color: var(--slate); letter-spacing: -0.01em; }
+h1 { margin-top: 0; font-size: 34px; line-height: 1.2; font-weight: 700; }
+h2 { margin-top: 32px; font-size: 21px; font-weight: 700; }
+.tagline { margin: -6px 0 18px; color: var(--emission); font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 18px; }
+a { color: var(--led); }
+.note { background: #fff4ea; border-left: 4px solid var(--emission); padding: 12px 16px; border-radius: 6px; }
+.meta { color: var(--neutral); font-size: 14px; }
+footer { text-align: center; color: var(--neutral); font-size: 13px; padding: 0 24px 40px; }
 ul { padding-left: 22px; }
+@media (max-width: 600px) {
+  header .wrap { flex-wrap: wrap; }
+  header .logo img { height: 32px; }
+  nav { margin-left: 0; }
+  main .wrap { padding: 24px 20px; }
+  h1 { font-size: 27px; }
+}
